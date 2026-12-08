@@ -1,0 +1,26 @@
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+*.swp
+*~
+*.log
+logs/
+
+# Java / Maven (backend)
+backend/target/
+backend/.mvn/timing.properties
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Node / Vite (web)
+web/node_modules/
+web/dist/
+web/.vite/
+web/*.local

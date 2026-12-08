@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: furnitureos-postgres
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-furnitureos}
+      POSTGRES_USER: ${POSTGRES_USER:-furnitureos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-furnitureos}
+    volumes:
+      - furnitureos_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-furnitureos} -d $${POSTGRES_DB:-furnitureos}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  furnitureos_postgres_data:
